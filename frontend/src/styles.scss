@@ -1,0 +1,171 @@
+// Theme Colors
+$primary: #1565C0;
+$primary-dark: #0D47A1;
+$accent: #D32F2F;
+$warn: #F57C00;
+$success: #388E3C;
+$background: #F5F8FF;
+$surface: #FFFFFF;
+$text: #1A1A2E;
+$border: #E0E0E0;
+
+// Global Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: 'Roboto', sans-serif;
+  background-color: $background;
+  color: $text;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+// Material Theme
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+// Typography
+h1 {
+  font-size: 32px;
+  font-weight: 500;
+  color: $text;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 24px;
+  font-weight: 500;
+  color: $text;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: $text;
+  margin-bottom: 12px;
+}
+
+// Alert Styles
+.alert {
+  padding: 16px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+
+  &.high {
+    background-color: #FFEBEE;
+    color: #D32F2F;
+    border-left: 4px solid $accent;
+  }
+
+  &.medium {
+    background-color: #FFF3E0;
+    color: #F57C00;
+    border-left: 4px solid $warn;
+  }
+
+  &.low {
+    background-color: #FFFDE7;
+    color: #F9A825;
+    border-left: 4px solid #FBC02D;
+  }
+}
+
+// Button Styles
+.btn {
+  padding: 10px 16px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &.primary {
+    background-color: $primary;
+    color: white;
+
+    &:hover {
+      background-color: $primary-dark;
+    }
+  }
+
+  &.secondary {
+    background-color: $surface;
+    color: $primary;
+    border: 1px solid $border;
+
+    &:hover {
+      background-color: #FAFAFA;
+    }
+  }
+}
+
+// Badge Styles
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.high {
+    background-color: #FFCDD2;
+    color: $accent;
+  }
+
+  &.medium {
+    background-color: #FFE0B2;
+    color: $warn;
+  }
+
+  &.low {
+    background-color: #FFF9C4;
+    color: #F57F17;
+  }
+
+  &.processing {
+    background-color: #E3F2FD;
+    color: $primary;
+  }
+
+  &.completed {
+    background-color: #C8E6C9;
+    color: $success;
+  }
+}
+
+// Card Styles
+.card {
+  background-color: $surface;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+}
+
+// Scrollbar Styles
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $background;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #BDBDBD;
+  border-radius: 4px;
+
+  &:hover {
+    background: #9E9E9E;
+  }
+}

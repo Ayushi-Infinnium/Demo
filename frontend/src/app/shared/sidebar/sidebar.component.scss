@@ -1,0 +1,50 @@
+::ng-deep {
+  .mat-mdc-list-base {
+    padding: 0 !important;
+  }
+}
+
+.sidebar-header {
+  background-color: #1565C0 !important;
+  height: 60px;
+  display: flex;
+  align-items: center;
+
+  .logo {
+    font-size: 20px;
+    font-weight: 600;
+    color: white;
+  }
+}
+
+.nav-list {
+  padding: 16px 0;
+
+  ::ng-deep {
+    .mat-list-item {
+      &.active {
+        background-color: #E3F2FD;
+        color: #1565C0;
+
+        .mat-icon {
+          color: #1565C0;
+        }
+      }
+
+      padding: 0 16px;
+
+      &:hover {
+        background-color: #F5F8FF;
+      }
+    }
+  }
+}
+
+:host {
+  display: block;
+  width: 280px;
+  background-color: white;
+  border-right: 1px solid #E0E0E0;
+  height: 100vh;
+  overflow-y: auto;
+}
