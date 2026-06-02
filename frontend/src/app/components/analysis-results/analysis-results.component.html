@@ -1,4 +1,135 @@
 <div class="analysis-results">
-  <h1>Analysis Results</h1>
-  <!-- Phase 4 implementation -->
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading analysis results...</p>
+  </div>
+
+  <div *ngIf="!isLoading && job" class="results-container">
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <h1>{{ job.filename }}</h1>
+        <div class="file-metadata">
+          <span class="file-type" [ngClass]="job.file_type">{{ job.file_type | uppercase }}</span>
+          <span class="duration" *ngIf="job.duration_seconds">{{ formatTime(job.duration_seconds) }}</span>
+          <span class="date">{{ job.created_at | date: 'short' }}</span>
+        </div>
+      </div>
+      <button mat-raised-button color="primary" routerLink="/">
+        <mat-icon>arrow_back</mat-icon> Back to Upload
+      </button>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Tabs for different views -->
+    <mat-tab-group>
+      <!-- Detections Tab -->
+      <mat-tab label="Detections ({{ job.detections?.length || 0 }})">
+        <ng-template mat-tab-label>
+          <mat-icon class="tab-icon">list</mat-icon>
+          Detections ({{ job.detections?.length || 0 }})
+        </ng-template>
+
+        <div class="tab-content">
+          <!-- Summary Cards -->
+          <div class="summary-cards">
+            <mat-card *ngFor="let detection of job.detections | slice:0:1">
+              <div class="card-header">
+                <mat-icon [ngClass]="'severity-' + detection.severity">{{ getDetectionIcon(detection.category) }}</mat-icon>
+                <h3>{{ getCategoryLabel(detection.category) }}</h3>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="detection.confidence * 100"></mat-progress-bar>
+              <div class="card-details">
+                <span class="badge" [ngClass]="'severity-' + detection.severity">{{ detection.severity | titlecase }}</span>
+                <span class="confidence">Confidence: {{ (detection.confidence * 100).toFixed(0) }}%</span>
+                <span class="timestamp">{{ formatTime(detection.timestamp_start) }} - {{ formatTime(detection.timestamp_end) }}</span>
+              </div>
+            </mat-card>
+          </div>
+
+          <!-- Detections Timeline -->
+          <div *ngIf="job.detections && job.detections.length > 0; else noDetections" class="detections-list">
+            <h2>Detection Timeline</h2>
+            <mat-list>
+              <mat-list-item *ngFor="let detection of job.detections" class="detection-item">
+                <mat-icon [matListItemIcon]="true" [ngClass]="'severity-' + detection.severity">
+                  {{ getDetectionIcon(detection.category) }}
+                </mat-icon>
+                <div [matListItemTitle]="true" class="detection-title">
+                  {{ getCategoryLabel(detection.category) }} at {{ formatTime(detection.timestamp_start) }}
+                </div>
+                <div [matListItemLine]="true" class="detection-snippet">
+                  {{ detection.transcript_snippet || (detection.frame_number ? 'Frame ' + detection.frame_number : 'Video frame') }}
+                </div>
+                <span [matListItemMeta]="true" class="detection-meta">
+                  <mat-chip-set aria-label="Severity">
+                    <mat-chip [ngClass]="'severity-' + detection.severity">
+                      {{ detection.severity | titlecase }} ({{ (detection.confidence * 100).toFixed(0) }}%)
+                    </mat-chip>
+                  </mat-chip-set>
+                </span>
+              </mat-list-item>
+            </mat-list>
+          </div>
+
+          <ng-template #noDetections>
+            <div class="empty-state">
+              <mat-icon>check_circle</mat-icon>
+              <p>No harmful content detected!</p>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <!-- Waveform Tab (Audio only) -->
+      <mat-tab *ngIf="job.file_type === 'audio'" label="Waveform">
+        <ng-template mat-tab-label>
+          <mat-icon class="tab-icon">graphic_eq</mat-icon>
+          Waveform
+        </ng-template>
+
+        <div class="tab-content waveform-container">
+          <div class="chart-wrapper">
+            <canvas baseChart
+              [type]="waveformChartConfig.type"
+              [data]="waveformChartConfig.data"
+              [options]="waveformChartConfig.options">
+            </canvas>
+          </div>
+          <p class="waveform-note">Red lines indicate flagged timestamps</p>
+        </div>
+      </mat-tab>
+
+      <!-- Export Tab -->
+      <mat-tab label="Export">
+        <ng-template mat-tab-label>
+          <mat-icon class="tab-icon">download</mat-icon>
+          Export
+        </ng-template>
+
+        <div class="tab-content export-container">
+          <mat-card class="export-card">
+            <h3>Export Report</h3>
+            <p>Download your analysis results in different formats</p>
+            <div class="export-buttons">
+              <button mat-raised-button (click)="exportPdf()" [disabled]="isExporting">
+                <mat-icon>picture_as_pdf</mat-icon>
+                {{ isExporting ? 'Exporting...' : 'Export PDF' }}
+              </button>
+              <button mat-raised-button (click)="exportCsv()" [disabled]="isExporting">
+                <mat-icon>table_chart</mat-icon>
+                {{ isExporting ? 'Exporting...' : 'Export CSV' }}
+              </button>
+            </div>
+          </mat-card>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+
+  <div *ngIf="!isLoading && !job" class="error-state">
+    <mat-icon>error</mat-icon>
+    <p>Job not found</p>
+  </div>
 </div>
