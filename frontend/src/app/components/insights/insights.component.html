@@ -1,4 +1,123 @@
 <div class="insights-dashboard">
-  <h1>Insights Dashboard</h1>
-  <!-- Phase 5 implementation -->
+  <h1>Analytics & Insights</h1>
+  <p class="subtitle">Overview of all detection activity and trends</p>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading insights...</p>
+  </div>
+
+  <div *ngIf="!isLoading && insights" class="insights-container">
+    <!-- Summary Cards -->
+    <div class="summary-grid">
+      <mat-card class="summary-card">
+        <div class="card-icon"><mat-icon>videocam</mat-icon></div>
+        <div class="card-value">{{ insights.total_files }}</div>
+        <div class="card-label">Files Analyzed</div>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <div class="card-icon"><mat-icon>warning</mat-icon></div>
+        <div class="card-value">{{ insights.total_detections }}</div>
+        <div class="card-label">Total Detections</div>
+      </mat-card>
+
+      <mat-card class="summary-card alert-high">
+        <div class="card-icon"><mat-icon>trending_up</mat-icon></div>
+        <div class="card-value">{{ (insights.avg_confidence * 100).toFixed(0) }}%</div>
+        <div class="card-label">Avg Confidence</div>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <div class="card-icon"><mat-icon>category</mat-icon></div>
+        <div class="card-value">{{ getMostCommonText() }}</div>
+        <div class="card-label">Most Common Alert</div>
+      </mat-card>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid">
+      <!-- Category Chart -->
+      <mat-card class="chart-card">
+        <h3>Detections by Category</h3>
+        <mat-divider></mat-divider>
+        <div class="chart-container">
+          <canvas baseChart
+            [type]="categoryChartConfig.type"
+            [data]="categoryChartConfig.data"
+            [options]="categoryChartConfig.options">
+          </canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="legend-item">
+            <span class="legend-color" style="background-color: #D32F2F;"></span>
+            <span>Hate Speech: {{ insights.detections_by_category.hate_speech }}</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background-color: #7B1FA2;"></span>
+            <span>Nudity: {{ insights.detections_by_category.nudity }}</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background-color: #F57C00;"></span>
+            <span>Violence: {{ insights.detections_by_category.violence }}</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background-color: #1565C0;"></span>
+            <span>Threats: {{ insights.detections_by_category.threat }}</span>
+          </div>
+        </div>
+      </mat-card>
+
+      <!-- Severity Chart -->
+      <mat-card class="chart-card">
+        <h3>Severity Distribution</h3>
+        <mat-divider></mat-divider>
+        <div class="chart-container pie-chart">
+          <canvas baseChart
+            [type]="severityChartConfig.type"
+            [data]="severityChartConfig.data"
+            [options]="severityChartConfig.options">
+          </canvas>
+        </div>
+        <div class="severity-stats">
+          <div class="stat">
+            <span class="severity-badge high">HIGH</span>
+            <span class="stat-value">{{ insights.detections_by_severity.high }}</span>
+          </div>
+          <div class="stat">
+            <span class="severity-badge medium">MEDIUM</span>
+            <span class="stat-value">{{ insights.detections_by_severity.medium }}</span>
+          </div>
+          <div class="stat">
+            <span class="severity-badge low">LOW</span>
+            <span class="stat-value">{{ insights.detections_by_severity.low }}</span>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+
+    <!-- Quick Stats -->
+    <mat-card class="quick-stats">
+      <h3>Quick Statistics</h3>
+      <mat-divider></mat-divider>
+      <div class="stats-grid">
+        <div class="stat-row">
+          <span class="stat-label">Detection Rate:</span>
+          <span class="stat-value">{{ insights.total_files > 0 ? ((insights.total_detections / insights.total_files) * 100).toFixed(1) : 0 }}%</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Files Without Issues:</span>
+          <span class="stat-value">{{ insights.total_files - (insights.total_detections > 0 ? 1 : 0) }}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Critical Findings:</span>
+          <span class="stat-value alert-high">{{ insights.detections_by_severity.high }}</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Moderate Findings:</span>
+          <span class="stat-value alert-medium">{{ insights.detections_by_severity.medium }}</span>
+        </div>
+      </div>
+    </mat-card>
+  </div>
 </div>

@@ -2,4 +2,222 @@
   padding: 32px;
   max-width: 1200px;
   margin: 0 auto;
+
+  .subtitle {
+    color: #666;
+    margin-bottom: 32px;
+    font-size: 14px;
+  }
+
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 32px;
+    gap: 16px;
+
+    p {
+      color: #666;
+      margin: 0;
+    }
+  }
+
+  .insights-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+
+    .summary-card {
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+
+      .card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        mat-icon {
+          font-size: 40px;
+          width: 40px;
+          height: 40px;
+          color: #1565C0;
+        }
+      }
+
+      .card-value {
+        font-size: 28px;
+        font-weight: 600;
+        color: #1565C0;
+      }
+
+      .card-label {
+        font-size: 12px;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      &.alert-high {
+        .card-value {
+          color: #D32F2F;
+        }
+
+        .card-icon mat-icon {
+          color: #D32F2F;
+        }
+
+        background-color: #FFEBEE;
+      }
+    }
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+
+    .chart-card {
+      padding: 24px;
+
+      h3 {
+        margin-top: 0;
+        margin-bottom: 12px;
+      }
+
+      mat-divider {
+        margin: 12px 0 24px 0;
+      }
+
+      .chart-container {
+        position: relative;
+        height: 300px;
+        margin-bottom: 16px;
+
+        &.pie-chart {
+          height: 250px;
+        }
+      }
+
+      .chart-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 13px;
+
+        .legend-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            flex-shrink: 0;
+          }
+        }
+      }
+
+      .severity-stats {
+        display: flex;
+        justify-content: space-around;
+        padding-top: 16px;
+        border-top: 1px solid #E0E0E0;
+
+        .stat {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+
+          .severity-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 11px;
+
+            &.high {
+              background-color: #FFCDD2;
+              color: #D32F2F;
+            }
+
+            &.medium {
+              background-color: #FFE0B2;
+              color: #F57C00;
+            }
+
+            &.low {
+              background-color: #FFF9C4;
+              color: #F57F17;
+            }
+          }
+
+          .stat-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1565C0;
+          }
+        }
+      }
+    }
+  }
+
+  .quick-stats {
+    padding: 24px;
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    mat-divider {
+      margin: 12px 0 24px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px;
+        background-color: #F5F8FF;
+        border-radius: 4px;
+
+        .stat-label {
+          font-size: 13px;
+          color: #666;
+          font-weight: 500;
+        }
+
+        .stat-value {
+          font-size: 20px;
+          font-weight: 600;
+          color: #1565C0;
+
+          &.alert-high {
+            color: #D32F2F;
+          }
+
+          &.alert-medium {
+            color: #F57C00;
+          }
+        }
+      }
+    }
+  }
 }

@@ -1,4 +1,123 @@
 <div class="settings">
   <h1>Settings</h1>
-  <!-- Phase 5 implementation -->
+  <p class="subtitle">Configure detection thresholds and preferences</p>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading settings...</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="settings-container">
+    <!-- Language Settings -->
+    <mat-card class="settings-card">
+      <h2>Language & Localization</h2>
+      <mat-divider></mat-divider>
+
+      <div class="setting-group">
+        <mat-form-field appearance="fill" class="full-width">
+          <mat-label>Language</mat-label>
+          <mat-select [(ngModel)]="language">
+            <mat-option *ngFor="let lang of languageOptions" [value]="lang.value">
+              {{ lang.label }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+        <p class="setting-description">Choose your preferred language for the application interface</p>
+      </div>
+    </mat-card>
+
+    <!-- Detection Thresholds -->
+    <mat-card class="settings-card">
+      <h2>Detection Thresholds</h2>
+      <mat-divider></mat-divider>
+      <p class="threshold-info">Lower values are more sensitive (flag more content). Higher values flag only very confident detections.</p>
+
+      <!-- Hate Speech Threshold -->
+      <div class="threshold-setting">
+        <div class="threshold-header">
+          <h3>{{ thresholdLabels.hate_speech }}</h3>
+          <span class="sensitivity-badge">{{ getThresholdDescription(thresholds.hate_speech) }}</span>
+        </div>
+        <mat-slider class="threshold-slider"
+          min="0" max="1" step="0.05"
+          [(ngModel)]="thresholds.hate_speech">
+        </mat-slider>
+        <div class="threshold-display">
+          <span>Threshold: {{ (thresholds.hate_speech * 100).toFixed(0) }}%</span>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="thresholds.hate_speech * 100"></mat-progress-bar>
+      </div>
+
+      <!-- Nudity Threshold -->
+      <div class="threshold-setting">
+        <div class="threshold-header">
+          <h3>{{ thresholdLabels.nudity }}</h3>
+          <span class="sensitivity-badge">{{ getThresholdDescription(thresholds.nudity) }}</span>
+        </div>
+        <mat-slider class="threshold-slider"
+          min="0" max="1" step="0.05"
+          [(ngModel)]="thresholds.nudity">
+        </mat-slider>
+        <div class="threshold-display">
+          <span>Threshold: {{ (thresholds.nudity * 100).toFixed(0) }}%</span>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="thresholds.nudity * 100"></mat-progress-bar>
+      </div>
+
+      <!-- Violence Threshold -->
+      <div class="threshold-setting">
+        <div class="threshold-header">
+          <h3>{{ thresholdLabels.violence }}</h3>
+          <span class="sensitivity-badge">{{ getThresholdDescription(thresholds.violence) }}</span>
+        </div>
+        <mat-slider class="threshold-slider"
+          min="0" max="1" step="0.05"
+          [(ngModel)]="thresholds.violence">
+        </mat-slider>
+        <div class="threshold-display">
+          <span>Threshold: {{ (thresholds.violence * 100).toFixed(0) }}%</span>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="thresholds.violence * 100"></mat-progress-bar>
+      </div>
+
+      <!-- Threat Threshold -->
+      <div class="threshold-setting">
+        <div class="threshold-header">
+          <h3>{{ thresholdLabels.threat }}</h3>
+          <span class="sensitivity-badge">{{ getThresholdDescription(thresholds.threat) }}</span>
+        </div>
+        <mat-slider class="threshold-slider"
+          min="0" max="1" step="0.05"
+          [(ngModel)]="thresholds.threat">
+        </mat-slider>
+        <div class="threshold-display">
+          <span>Threshold: {{ (thresholds.threat * 100).toFixed(0) }}%</span>
+        </div>
+        <mat-progress-bar mode="determinate" [value]="thresholds.threat * 100"></mat-progress-bar>
+      </div>
+    </mat-card>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button mat-raised-button (click)="resetToDefaults()">
+        <mat-icon>restore</mat-icon> Reset to Defaults
+      </button>
+      <button mat-raised-button color="primary" (click)="saveSettings()" [disabled]="isSaving">
+        <mat-icon>{{ isSaving ? 'schedule' : 'save' }}</mat-icon>
+        {{ isSaving ? 'Saving...' : 'Save Settings' }}
+      </button>
+    </div>
+
+    <!-- Help Section -->
+    <mat-card class="help-card">
+      <h3>How Thresholds Work</h3>
+      <mat-divider></mat-divider>
+      <ul class="help-list">
+        <li><strong>Very Sensitive (0-40%):</strong> Flags more content, higher false positive rate</li>
+        <li><strong>Sensitive (40-60%):</strong> Balanced approach, catches most problematic content</li>
+        <li><strong>Moderate (60-80%):</strong> Higher confidence required, fewer false positives</li>
+        <li><strong>Lenient (80-100%):</strong> Only flags highly confident detections</li>
+      </ul>
+    </mat-card>
+  </div>
 </div>
