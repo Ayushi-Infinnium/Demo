@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "PowerShell(Out-File *)"
+      "PowerShell(Out-File *)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Phase 2: Upload dashboard and job management - Complete frontend & backend integration *)"
     ]
   }
 }

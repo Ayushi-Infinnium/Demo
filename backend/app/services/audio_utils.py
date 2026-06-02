@@ -1,5 +1,7 @@
 import librosa
 from typing import Optional
+import subprocess
+import json
 
 def get_audio_duration(file_path: str) -> Optional[float]:
     """Get audio duration in seconds"""
@@ -10,6 +12,26 @@ def get_audio_duration(file_path: str) -> Optional[float]:
     except Exception as e:
         print(f"Error getting audio duration: {e}")
         return None
+
+
+def get_video_duration(file_path: str) -> Optional[float]:
+    """Get video duration in seconds using ffprobe"""
+    try:
+        cmd = [
+            "ffprobe",
+            "-v", "error",
+            "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1:noprint_wrappers=1",
+            file_path
+        ]
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        if result.returncode == 0:
+            return float(result.stdout.strip())
+    except Exception as e:
+        print(f"Error getting video duration with ffprobe: {e}")
+
+    # Fallback: return None if ffprobe not available
+    return None
 
 
 def get_waveform_data(file_path: str, num_points: int = 1000) -> dict:
