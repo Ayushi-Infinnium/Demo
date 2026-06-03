@@ -9,6 +9,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ApiService } from '../../services/api.service';
 import { Settings } from '../../models/types';
@@ -27,6 +28,7 @@ import { Settings } from '../../models/types';
     MatFormFieldModule,
     MatSliderModule,
     MatProgressBarModule,
+    MatProgressSpinnerModule,
     MatSnackBarModule
   ],
   templateUrl: './settings.component.html',

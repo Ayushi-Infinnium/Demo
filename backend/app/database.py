@@ -1,14 +1,14 @@
 import os
-from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, ForeignKey, Text, Identity
-from sqlalchemy.dialects.mssql import UNIQUEIDENTIFIER
+from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, ForeignKey, Text
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, relationship
 from datetime import datetime
 import uuid
 
-DATABASE_URL = os.getenv("DATABASE_URL", "mssql+pyodbc:///?odbc_connect=Driver={ODBC Driver 17 for SQL Server};Server=localhost;Database=ClarityGuardDB;Trusted_Connection=yes;")
+# Use SQLite for development, SQL Server for production
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./clarity_guard.db")
 
-engine = create_engine(DATABASE_URL, echo=False, pool_pre_ping=True)
+engine = create_engine(DATABASE_URL, echo=False, pool_pre_ping=True, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 Base = declarative_base()
 
@@ -16,7 +16,7 @@ Base = declarative_base()
 class Job(Base):
     __tablename__ = "jobs"
 
-    id = Column(UNIQUEIDENTIFIER, primary_key=True, default=uuid.uuid4)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     filename = Column(String(255), nullable=False)
     file_type = Column(String(10), nullable=False)  # 'audio' or 'video'
     file_path = Column(String(500), nullable=False)
@@ -32,8 +32,8 @@ class Job(Base):
 class Detection(Base):
     __tablename__ = "detections"
 
-    id = Column(Integer, Identity(start=1, increment=1), primary_key=True)
-    job_id = Column(UNIQUEIDENTIFIER, ForeignKey("jobs.id"), nullable=False)
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    job_id = Column(String(36), ForeignKey("jobs.id"), nullable=False)
     category = Column(String(50), nullable=False)  # hate_speech, nudity, violence, threat
     confidence = Column(Float, nullable=False)
     timestamp_start = Column(Float, nullable=False)

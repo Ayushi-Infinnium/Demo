@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDividerModule } from '@angular/material/divider';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { NgChartsModule } from 'ng2-charts';
 import { ChartConfiguration } from 'chart.js';
 import { ApiService } from '../../services/api.service';
@@ -16,6 +17,7 @@ import { Insights } from '../../models/types';
     MatCardModule,
     MatIconModule,
     MatDividerModule,
+    MatProgressSpinnerModule,
     NgChartsModule
   ],
   templateUrl: './insights.component.html',

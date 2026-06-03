@@ -53,16 +53,16 @@
             <h2>Detection Timeline</h2>
             <mat-list>
               <mat-list-item *ngFor="let detection of job.detections" class="detection-item">
-                <mat-icon [matListItemIcon]="true" [ngClass]="'severity-' + detection.severity">
+                <mat-icon matListItemIcon [ngClass]="'severity-' + detection.severity">
                   {{ getDetectionIcon(detection.category) }}
                 </mat-icon>
-                <div [matListItemTitle]="true" class="detection-title">
+                <div matListItemTitle class="detection-title">
                   {{ getCategoryLabel(detection.category) }} at {{ formatTime(detection.timestamp_start) }}
                 </div>
-                <div [matListItemLine]="true" class="detection-snippet">
+                <div matListItemLine class="detection-snippet">
                   {{ detection.transcript_snippet || (detection.frame_number ? 'Frame ' + detection.frame_number : 'Video frame') }}
                 </div>
-                <span [matListItemMeta]="true" class="detection-meta">
+                <span matListItemMeta class="detection-meta">
                   <mat-chip-set aria-label="Severity">
                     <mat-chip [ngClass]="'severity-' + detection.severity">
                       {{ detection.severity | titlecase }} ({{ (detection.confidence * 100).toFixed(0) }}%)

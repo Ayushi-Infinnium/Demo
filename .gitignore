@@ -60,6 +60,7 @@ temp/
 # Database
 *.mdf
 *.ldf
+*.db
 
 # Node modules
 node_modules/

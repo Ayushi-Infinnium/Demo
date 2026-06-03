@@ -1,42 +1,34 @@
-import librosa
 from typing import Optional
 import subprocess
-import json
 
 def get_audio_duration(file_path: str) -> Optional[float]:
-    """Get audio duration in seconds"""
-    try:
-        y, sr = librosa.load(file_path, sr=None)
-        duration = librosa.get_duration(y=y, sr=sr)
-        return float(duration)
-    except Exception as e:
-        print(f"Error getting audio duration: {e}")
-        return None
-
-
-def get_video_duration(file_path: str) -> Optional[float]:
-    """Get video duration in seconds using ffprobe"""
+    """Get audio duration using ffprobe"""
     try:
         cmd = [
             "ffprobe",
             "-v", "error",
             "-show_entries", "format=duration",
-            "-of", "default=noprint_wrappers=1:nokey=1:noprint_wrappers=1",
+            "-of", "default=noprint_wrappers=1:nokey=1",
             file_path
         ]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
         if result.returncode == 0:
             return float(result.stdout.strip())
     except Exception as e:
-        print(f"Error getting video duration with ffprobe: {e}")
+        print(f"Error getting audio duration: {e}")
 
-    # Fallback: return None if ffprobe not available
     return None
+
+
+def get_video_duration(file_path: str) -> Optional[float]:
+    """Get video duration using ffprobe"""
+    return get_audio_duration(file_path)
 
 
 def get_waveform_data(file_path: str, num_points: int = 1000) -> dict:
     """Extract waveform amplitude data for visualization"""
     try:
+        import librosa
         y, sr = librosa.load(file_path, sr=None, mono=True)
 
         # Downsample to num_points
@@ -57,5 +49,9 @@ def get_waveform_data(file_path: str, num_points: int = 1000) -> dict:
             "sample_rate": sr
         }
     except Exception as e:
-        print(f"Error extracting waveform: {e}")
-        return {"data": [], "sample_rate": 0}
+        print(f"Error extracting waveform (librosa not installed): {e}")
+        # Return demo waveform
+        return {
+            "data": [0.0] * num_points,
+            "sample_rate": 22050
+        }

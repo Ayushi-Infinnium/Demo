@@ -18,8 +18,8 @@
   <!-- Upload Queue -->
   <div *ngIf="uploadQueue.length > 0" class="section">
     <div class="section-header">
-      <h2>Upload Queue ({{ uploadQueue.length }})</h2>
-      <button mat-button (click)="clearCompleted()" *ngIf="uploadQueue.some(item => item.status === 'uploaded' || item.status === 'failed')">
+      <h2>Upload Queue ({{uploadQueue.length}})</h2>
+      <button mat-button (click)="clearCompleted()">
         <mat-icon>clear_all</mat-icon> Clear Completed
       </button>
     </div>
@@ -27,18 +27,15 @@
     <div class="upload-items">
       <mat-card *ngFor="let item of uploadQueue" class="upload-item">
         <div class="item-header">
-          <mat-icon>{{ item.status === 'uploading' ? 'upload' : item.status === 'uploaded' ? 'check_circle' : item.status === 'failed' ? 'error' : 'schedule' }}</mat-icon>
+          <mat-icon>{{ item.status === 'uploading' ? 'upload' : item.status === 'uploaded' ? 'check_circle' : 'error' }}</mat-icon>
           <div class="item-info">
-            <span class="filename">{{ item.filename }}</span>
-            <span class="status-badge" [ngClass]="item.status">{{ item.status | titlecase }}</span>
+            <span class="filename">{{item.filename}}</span>
+            <span class="status-badge" [ngClass]="item.status">{{item.status | titlecase}}</span>
           </div>
         </div>
-
         <mat-progress-bar *ngIf="item.status === 'uploading'" mode="determinate" [value]="item.progress"></mat-progress-bar>
-
         <div *ngIf="item.status === 'failed' && item.error" class="error-message">
-          <mat-icon>warning</mat-icon>
-          {{ item.error }}
+          <mat-icon>warning</mat-icon> {{item.error}}
         </div>
       </mat-card>
     </div>
@@ -48,9 +45,6 @@
   <div class="section">
     <div class="section-header">
       <h2>Uploaded Files</h2>
-      <div class="status-filter">
-        <span class="filter-label">Status: All</span>
-      </div>
     </div>
 
     <div *ngIf="isLoadingJobs" class="loading">
@@ -67,59 +61,43 @@
       <mat-card *ngFor="let job of jobs" class="job-card">
         <div class="job-header">
           <div class="job-info">
-            <h3>{{ job.filename }}</h3>
+            <h3>{{job.filename}}</h3>
             <div class="job-meta">
-              <span class="file-type" [ngClass]="job.file_type">{{ job.file_type | uppercase }}</span>
-              <span class="date">{{ job.created_at | date: 'short' }}</span>
+              <span class="file-type" [ngClass]="job.file_type">{{job.file_type | uppercase}}</span>
+              <span class="date">{{job.created_at | date: 'short'}}</span>
             </div>
           </div>
-
           <span class="status-badge" [ngClass]="getStatusColor(job.status)">
-            {{ job.status | titlecase }}
+            {{job.status | titlecase}}
             <mat-icon *ngIf="job.status === 'processing'" class="spinner">more_horiz</mat-icon>
           </span>
         </div>
 
         <mat-divider></mat-divider>
 
-        <!-- Detection Statistics -->
         <div class="detections-summary">
           <div class="stat-item">
             <span class="label">Total Detections</span>
-            <span class="value">{{ job.detection_count }}</span>
+            <span class="value">{{job.detection_count}}</span>
           </div>
           <div class="stat-item" *ngIf="job.hate_speech_count > 0">
-            <span class="label">Hate Speech</span>
-            <mat-chip-set aria-label="Categories">
-              <mat-chip selected [highlighted]="true" class="alert-high">{{ job.hate_speech_count }}</mat-chip>
-            </mat-chip-set>
+            <span class="label">Hate Speech: {{job.hate_speech_count}}</span>
           </div>
           <div class="stat-item" *ngIf="job.nudity_count > 0">
-            <span class="label">Nudity</span>
-            <mat-chip-set aria-label="Categories">
-              <mat-chip selected [highlighted]="true" class="alert-high">{{ job.nudity_count }}</mat-chip>
-            </mat-chip-set>
+            <span class="label">Nudity: {{job.nudity_count}}</span>
           </div>
           <div class="stat-item" *ngIf="job.violence_count > 0">
-            <span class="label">Violence</span>
-            <mat-chip-set aria-label="Categories">
-              <mat-chip selected [highlighted]="true" class="alert-high">{{ job.violence_count }}</mat-chip>
-            </mat-chip-set>
+            <span class="label">Violence: {{job.violence_count}}</span>
           </div>
           <div class="stat-item" *ngIf="job.threat_count > 0">
-            <span class="label">Threats</span>
-            <mat-chip-set aria-label="Categories">
-              <mat-chip selected [highlighted]="true" class="alert-high">{{ job.threat_count }}</mat-chip>
-            </mat-chip-set>
+            <span class="label">Threats: {{job.threat_count}}</span>
           </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="job-actions">
           <button mat-button color="primary" (click)="analyzeJob(job.id)" [disabled]="job.status === 'processing' || job.status === 'completed'">
-            <mat-icon>analytics</mat-icon> {{ job.status === 'completed' ? 'Already Analyzed' : 'Analyze' }}
+            <mat-icon>analytics</mat-icon> Analyze
           </button>
-
           <button mat-button *ngIf="job.status === 'completed'" [routerLink]="['/results', job.id]">
             <mat-icon>visibility</mat-icon> View Results
           </button>

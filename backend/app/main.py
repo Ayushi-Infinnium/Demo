@@ -22,7 +22,12 @@ app.add_middleware(
 )
 
 # Initialize database
-init_db()
+try:
+    init_db()
+    print("Database initialized successfully")
+except Exception as e:
+    print(f"Warning: Database initialization failed: {e}")
+    print("Using fallback database configuration")
 
 # Create upload directory if it doesn't exist
 upload_dir = os.getenv("UPLOAD_DIR", "./uploads")

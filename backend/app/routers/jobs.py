@@ -47,7 +47,7 @@ async def list_jobs(db: Session = Depends(get_db)):
     return result
 
 @router.get("/jobs/{job_id}", response_model=JobResponse)
-async def get_job(job_id: UUID, db: Session = Depends(get_db)):
+async def get_job(job_id: str, db: Session = Depends(get_db)):
     """Get job details with all detections"""
     job = db.query(Job).filter(Job.id == job_id).first()
 
@@ -79,7 +79,7 @@ async def get_job(job_id: UUID, db: Session = Depends(get_db)):
     )
 
 @router.get("/jobs/{job_id}/waveform")
-async def get_waveform(job_id: UUID, db: Session = Depends(get_db)):
+async def get_waveform(job_id: str, db: Session = Depends(get_db)):
     """Get waveform data for visualization"""
     job = db.query(Job).filter(Job.id == job_id).first()
 
